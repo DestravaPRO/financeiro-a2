@@ -1,5 +1,5 @@
 /* Guarda o app no celular para abrir rápido. Os dados vêm sempre da planilha. */
-const VERSAO = 'nossos-gastos-v1';
+const VERSAO = 'gastos-v2';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icone-180.png', './icone-192.png', './icone-512.png'];
 
 self.addEventListener('install', e => {
@@ -16,7 +16,7 @@ self.addEventListener('fetch', e => {
   // fontes e gráficos: cache primeiro
   e.respondWith(
     daCasa
-      ? fetch(e.request).then(r => { const c = r.clone(); caches.open(VERSAO).then(x => x.put(e.request, c)); return r; })
+      ? fetch(e.request, { cache: 'no-store' }).then(r => { const c = r.clone(); caches.open(VERSAO).then(x => x.put(e.request, c)); return r; })
           .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
       : caches.match(e.request).then(r => r || fetch(e.request).then(res => {
           if (res.ok || res.type === 'opaque') { const c = res.clone(); caches.open(VERSAO).then(x => x.put(e.request, c)); }

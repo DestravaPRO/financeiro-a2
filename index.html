@@ -216,7 +216,7 @@
       <button class="btn btn-sec" onclick="fechar()">Cancelar</button>
       <button class="btn btn-pri" id="bSalvar" onclick="salvar()">Salvar</button>
     </div>
-    <div class="acoes um" id="boxDel"><button class="btn btn-del" onclick="excluir()">Excluir gasto</button></div>
+    <div class="acoes um" id="boxDel"><button class="btn btn-del" onclick="excluir()">Excluir lançamento</button></div>
   </div>
 </div>
 
@@ -265,12 +265,13 @@ const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 /* endereço da planilha (link /exec da implantação) */
 const API='https://script.google.com/macros/s/AKfycbwUe3ZyAWFAwern2HcnHjOD5t9JsgepF7hLNQkwQNaSw_pqjcIxgW6DWi6X6jnIO_R3Og/exec';
 const PESSOAS=['Alynne','Paulo'];
+const VERSAO_APP='28/11 · 18h15';
 let USU=LS.get('usuario'), SENHA=LS.get('senha'), EU=USU, ocupado=false, usuSel=USU||'';
 
 function erro(e){$('load').style.display='none';$('bSalvar').disabled=false;$('bSalvar').textContent='Salvar';
   confirmar('Algo deu errado',String(e&&e.message||e),'Ok',fecharConf);}
 function aplicar(r){CFG=r;G=r.gastos;mapearExtras();$('load').style.display='none';render();
-  $('rodape').innerHTML=EU?`Conectado como ${esc(EU)} · <button onclick="sair()">sair</button>`:'';}
+  $('rodape').innerHTML=EU?`Conectado como ${esc(EU)} · versão ${VERSAO_APP} · <button onclick="sair()">sair</button>`:'';}
 function sync(txt,ruim){$('sync').textContent=txt;$('sync').classList.toggle('erro',!!ruim);}
 const hora=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 
