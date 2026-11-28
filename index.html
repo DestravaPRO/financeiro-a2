@@ -45,8 +45,10 @@
   .tabs button.on{color:var(--limao);border-bottom-color:var(--limao)}
 
   main{padding:16px 16px 0}
-  .grid{display:grid;gap:12px}
-  @media (min-width:760px){.grid.duas{grid-template-columns:1fr 1fr}.grid .largo{grid-column:1/-1}}
+  .grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+  .grid>*{min-width:0}
+  html,body{overflow-x:hidden}
+  @media (min-width:760px){.grid.duas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid .largo{grid-column:1/-1}}
 
   .card{background:var(--sup);border:1px solid var(--borda);padding:20px}
   .eti{font:400 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:12px}
@@ -79,8 +81,9 @@
   .dia:first-child{padding-top:0}
   .item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--div);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
   .item .ponto{width:10px;height:10px;flex:none}
-  .item .meio{flex:1;min-width:0}
-  .item .o{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item .meio{flex:1;min-width:0;display:block}
+  .item .m{display:block}
+  .item .o{font-weight:500;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .item .m{font-size:13px;color:var(--t2);margin-top:2px}
   .item .v.entrada{color:var(--petroleo)}
   .item .v{font:500 15px/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -265,7 +268,7 @@ const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 /* endereço da planilha (link /exec da implantação) */
 const API='https://script.google.com/macros/s/AKfycbwUe3ZyAWFAwern2HcnHjOD5t9JsgepF7hLNQkwQNaSw_pqjcIxgW6DWi6X6jnIO_R3Og/exec';
 const PESSOAS=['Alynne','Paulo'];
-const VERSAO_APP='28/11 · 18h15';
+const VERSAO_APP='28/11 · 20h45';
 let USU=LS.get('usuario'), SENHA=LS.get('senha'), EU=USU, ocupado=false, usuSel=USU||'';
 
 function erro(e){$('load').style.display='none';$('bSalvar').disabled=false;$('bSalvar').textContent='Salvar';
@@ -370,7 +373,7 @@ function renderLista(){
       html+=`<div class="dia">${DIAS[d.getDay()]} · ${dia.slice(8,10)}/${dia.slice(5,7)}</div>`;}
     html+=`<button class="item" onclick="abrir('${g.id}')">
       <span class="ponto" style="background:${corCat(g.categoria)}"></span>
-      <span class="meio"><span class="o" style="display:block">${esc(g.oque||'(sem descrição)')}</span>
+      <span class="meio"><span class="o">${esc(g.oque||'(sem descrição)')}</span>
       <span class="m" style="display:block">${esc(g.categoria)} · ${esc(pessoa(g.quem))}</span></span>
       <span class="v${g.valor<0?' entrada':''}">${g.valor<0?'+ ':'− '}${brl(Math.abs(g.valor))}</span></button>`;
   });
