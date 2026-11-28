@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>$ Nossos Gastos</title>
+<title>Gastos Compartilhados</title>
 <meta name="theme-color" content="#111C18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Nossos Gastos">
+<meta name="apple-mobile-web-app-title" content="Gastos Compartilhados">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" type="image/png" href="icone-192.png">
@@ -42,7 +42,7 @@
   .mes button:active{border-color:var(--tiffany)}
   .tabs{display:flex}
   .tabs button{flex:1;background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 8px;font:800 15px/1 var(--disp);color:var(--esc-t2);transition:color var(--t),border-color var(--t)}
-  .tabs button.on{color:var(--off);border-bottom-color:var(--tiffany)}
+  .tabs button.on{color:var(--limao);border-bottom-color:var(--limao)}
 
   main{padding:16px 16px 0}
   .grid{display:grid;gap:12px}
@@ -101,6 +101,10 @@
   @media (max-width:420px){table{font-size:13px}td.n{font-size:12px}}
   td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
   td .ponto{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:-1px}
+  .filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  @media (max-width:420px){.filtros{grid-template-columns:1fr}}
+  .filtros .seg button{min-height:44px;font-size:14px}
+  .filtros select{min-height:44px;font-size:15px}
   .nota{font-size:13px;color:var(--t3);margin-top:10px}
 
   .fab{position:fixed;right:max(20px,calc(50vw - 340px));bottom:calc(24px + env(safe-area-inset-bottom));width:60px;height:60px;border:0;border-radius:0;background:var(--tinta);color:var(--limao);font:400 34px/1 var(--disp);z-index:6}
@@ -121,7 +125,7 @@
   input:focus{outline:none;border-color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
   .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
   .seg button{min-height:48px;border:1px solid var(--bordaf);background:var(--sup);font:600 15px/1 var(--txt)}
-  .seg button.on{background:var(--tinta);color:var(--off);border-color:var(--tinta)}
+  .seg button.on{background:var(--limao);color:var(--tinta);border-color:var(--tinta);font-weight:700}
   .acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
   .acoes.um{grid-template-columns:1fr;margin-top:8px}
   .texto{color:var(--t2);font-size:15px;margin-top:4px}
@@ -139,7 +143,7 @@
   #setup input{background:var(--esc-sup);color:var(--off);border-color:var(--esc-borda)}
   #setup input:focus{border-color:var(--tiffany);box-shadow:inset 0 0 0 1px var(--tiffany)}
   #setup .seg button{background:var(--esc-sup);color:var(--off);border-color:var(--esc-borda)}
-  #setup .seg button.on{background:var(--off);color:var(--tinta);border-color:var(--off)}
+  #setup .seg button.on{background:var(--limao);color:var(--tinta);border-color:var(--limao);font-weight:700}
   #setup .btn{width:100%;margin-top:24px;background:var(--limao);color:var(--tinta);border-color:var(--limao)}
   #setup .msg{margin-top:12px;font-size:14px;color:#E0857F;min-height:20px}
   #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--tinta);color:var(--esc-t2);font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;z-index:20}
@@ -151,7 +155,7 @@
 <div id="setup">
   <div class="box">
     <div class="marca">Entrar</div>
-    <h1>Nossos Gastos</h1>
+    <h1>Gastos Compartilhados</h1>
     <div class="campo"><label>Quem é você?</label><div class="seg" id="sQuem"></div></div>
     <div class="campo"><label for="sSenha">Senha</label><input id="sSenha" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')entrar()"></div>
     <button class="btn" id="sOk" onclick="entrar()">Entrar</button>
@@ -162,14 +166,14 @@
 <header>
   <div class="wrap">
     <div class="topo"><div class="marca">Alynne + Paulo</div><div class="sync" id="sync"></div></div>
-    <h1 class="app">Nossos Gastos</h1>
+    <h1 class="app">Gastos Compartilhados</h1>
     <div class="mes">
       <button onclick="mudaMes(-1)" aria-label="Mês anterior">‹</button>
       <h2 id="titMes"></h2>
       <button onclick="mudaMes(1)" aria-label="Próximo mês">›</button>
     </div>
     <div class="tabs">
-      <button id="tPainel" class="on" onclick="aba('painel')">Painel</button>
+      <button id="tPainel" class="on" onclick="aba('painel')">Resumo</button>
       <button id="tLista" onclick="aba('lista')">Lançamentos</button>
     </div>
   </div>
@@ -183,7 +187,9 @@
       <section class="card largo"><div class="eti" id="titLinha">Gastos totais por mês</div><div class="chart"><canvas id="cLinha"></canvas></div></section>
       <section class="card"><div class="eti">Por categoria · mês</div><div class="chart alto"><canvas id="cCat"></canvas></div><div class="legenda" id="legCat"></div></section>
       <section class="card"><div class="eti">Pagamentos por pessoa · mês</div><div class="chart alto"><canvas id="cPes"></canvas></div><div class="legenda" id="legPes"></div></section>
-      <section class="card largo"><div class="eti" id="titMedia">Gasto médio mensal por categoria</div><div id="media"></div></section>
+      <section class="card largo"><div class="eti">Gasto por categoria</div>
+        <div class="filtros"><div class="seg" id="gcModo"></div><select id="gcPeriodo" onchange="gcPer=this.value;LS.set('gcPer',gcPer);renderGC()"></select></div>
+        <div id="media"></div></section>
     </div>
 
     <section id="vLista" class="card largo" style="display:none"><div id="lista"></div></section>
@@ -400,13 +406,25 @@ function renderPainel(){
   grafico('cPes',{type:'pie',data:{labels:pes.map(x=>x[0]),datasets:[{data:pes.map(x=>x[1]),backgroundColor:pes.map(x=>corP(x[0])),borderColor:'#FBFCF6',borderWidth:2}]},options:rosca});
   legenda('legPes',pes,corP);
 
-  const nMeses=new Set(doAno.map(g=>g.data.slice(0,7))).size;
-  $('titMedia').textContent='Gasto médio mensal por categoria · '+ano;
-  const med=agrupar(doAno,g=>g.categoria);
-  $('media').innerHTML=!nMeses?'<div class="vazio">Sem dados neste ano</div>':
-    `<table><tr><th>Categoria</th><th class="n">Média/mês</th><th class="n">Total no ano</th></tr>`+
-    med.map(x=>`<tr><td><span class="ponto" style="background:${corCat(x[0])}"></span>${esc(x[0])}</td><td class="n">${brl(x[1]/nMeses)}</td><td class="n">${brl(x[1])}</td></tr>`).join('')+
-    `</table><div class="nota">Base: ${nMeses} ${nMeses>1?'meses':'mês'} com lançamentos em ${ano}.</div>`;
+  renderGC();
+}
+
+/* gasto por categoria: média mensal ou total, todo o período ou um ano (escolha fica salva) */
+let gcModo=LS.get('gcModo')||'media', gcPer=LS.get('gcPer')||'todos';
+function renderGC(){
+  const anos=[...new Set(G.map(g=>g.data.slice(0,4)).filter(Boolean))].sort().reverse();
+  if(gcPer!=='todos'&&!anos.includes(gcPer)) gcPer='todos';
+  $('gcPeriodo').innerHTML='<option value="todos">Todo o período</option>'+anos.map(a=>`<option value="${a}">${a}</option>`).join('');
+  $('gcPeriodo').value=gcPer;
+  $('gcModo').innerHTML=[['media','Média mensal'],['total','Total']].map(([k,t])=>`<button type="button" class="${gcModo===k?'on':''}" onclick="gcModo='${k}';LS.set('gcModo',gcModo);renderGC()">${t}</button>`).join('');
+  const base=gcPer==='todos'?G:G.filter(g=>g.data.slice(0,4)===gcPer);
+  const nMeses=new Set(base.map(g=>g.data.slice(0,7))).size;
+  const lin=agrupar(base,g=>g.categoria);
+  const media=gcModo==='media';
+  $('media').innerHTML=!nMeses?'<div class="vazio">Sem dados neste período</div>':
+    `<table><tr><th>Categoria</th><th class="n">${media?'Média por mês':'Total'}</th></tr>`+
+    lin.map(x=>`<tr><td><span class="ponto" style="background:${corCat(x[0])}"></span>${esc(x[0])}</td><td class="n">${brl(media?x[1]/nMeses:x[1])}</td></tr>`).join('')+
+    `</table><div class="nota">${media?`Base: ${nMeses} ${nMeses>1?'meses':'mês'} com lançamentos`:`${nMeses} ${nMeses>1?'meses':'mês'} com lançamentos`}${gcPer==='todos'?' no período todo':' em '+gcPer}.</div>`;
 }
 
 /* ---------- formulário ---------- */

@@ -1,6 +1,6 @@
 {
-  "name": "Nossos Gastos",
-  "short_name": "Nossos Gastos",
+  "name": "Gastos Compartilhados",
+  "short_name": "Gastos Compartilhados",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
