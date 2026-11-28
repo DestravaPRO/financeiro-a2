@@ -210,7 +210,7 @@
     <div class="campo"><label for="fCatSel">Categoria</label><select id="fCatSel" onchange="trocaCat()"></select></div>
     <div class="campo" id="boxNova" style="display:none"><label for="fCat">Nome da nova categoria</label><input type="text" id="fCat" placeholder="Ex.: Pets"></div>
     <div class="campo"><label>Tipo</label><div class="seg" id="fTipo"></div></div>
-    <div class="campo"><label for="fValor">Valor (R$)</label><input type="text" id="fValor" inputmode="decimal" placeholder="0,00"></div>
+    <div class="campo"><label for="fValor">Valor (R$)</label><input type="text" id="fValor" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="0,00" oninput="mascaraValor(this)" onfocus="fimDoCampo(this)"></div>
     <div class="campo"><label id="lQuem">Quem pagou</label><div class="seg" id="fQuem"></div></div>
     <div class="acoes">
       <button class="btn btn-sec" onclick="fechar()">Cancelar</button>
@@ -435,6 +435,10 @@ function montaQuem(sel){
   $('fQuem').innerHTML=CFG.pessoas.map((p,i)=>`<button type="button" class="${p===sel?'on':''}" style="${p===sel?corSel(COR_PES[i]||'#C6F135'):''}" onclick="montaQuem(CFG.pessoas[${i}])">${esc(p)}</button>`).join('');
 }
 let tipoSel='despesa';
+/* valor estilo app de banco: os dígitos entram pelos centavos (18777 → 187,77) */
+function fmtCent(c){return (c/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function mascaraValor(el){const d=el.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,11);el.value=fmtCent(parseInt(d||'0',10));fimDoCampo(el);}
+function fimDoCampo(el){setTimeout(()=>{const n=el.value.length;try{el.setSelectionRange(n,n);}catch(e){}},0);}
 function montaTipo(t){tipoSel=t;$('lQuem').textContent=t==='entrada'?'Quem recebeu':'Quem pagou';$('fTipo').innerHTML=[['despesa','Despesa','#D12E3E'],['entrada','Entrada','#C6F135']].map(([k,n,c])=>`<button type="button" class="${k===t?'on':''}" style="${k===t?corSel(c):''}" onclick="montaTipo('${k}')">${n}</button>`).join('');}
 /* seleção colorida: texto claro em fundo escuro, tinta em fundo claro */
 function corSel(c){const h=c.replace('#',''),r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
@@ -450,7 +454,7 @@ function abrir(id){
   $('fData').value=g?g.data:hj;
   $('fOque').value=g?g.oque:'';
   $('fCatSel').value=g?g.categoria:'';$('fCat').value='';trocaCat();
-  $('fValor').value=g?Math.abs(g.valor).toFixed(2).replace('.',','):'';
+  $('fValor').value=fmtCent(g?Math.round(Math.abs(g.valor)*100):0);
   montaTipo(g&&g.valor<0?'entrada':'despesa');
   montaQuem(g?pessoa(g.quem):(CFG.pessoas.includes(EU)?EU:CFG.pessoas[0]));
   $('boxDel').style.display=g?'':'none';
@@ -459,8 +463,8 @@ function abrir(id){
 function trocaCat(){const n=$('fCatSel').value==='__nova__';$('boxNova').style.display=n?'':'none';if(n)setTimeout(()=>$('fCat').focus(),50);}
 function fechar(){$('modal').classList.remove('on');}
 function salvar(){
-  const v=$('fValor').value.replace(/\s|R\$|-|\+/g,'').replace(/\./g,'').replace(',','.');
-  const g={id:$('fId').value,data:$('fData').value,oque:$('fOque').value.trim(),categoria:($('fCatSel').value==='__nova__'?$('fCat').value.trim():$('fCatSel').value),valor:parseFloat(v)*(tipoSel==='entrada'?-1:1),quem:quemSel};
+  const v=(parseInt($('fValor').value.replace(/\D/g,''),10)||0)/100;
+  const g={id:$('fId').value,data:$('fData').value,oque:$('fOque').value.trim(),categoria:($('fCatSel').value==='__nova__'?$('fCat').value.trim():$('fCatSel').value),valor:v*(tipoSel==='entrada'?-1:1),quem:quemSel};
   if($('fCatSel').value==='__nova__'&&g.categoria){const ig=[...$('fCatSel').options].map(o=>o.value).find(v=>v.toLowerCase()===g.categoria.toLowerCase());if(ig)g.categoria=ig;}
   if(!g.data||!g.oque||!g.categoria||!(Math.abs(g.valor)>0)||!g.quem){confirmar('Faltou alguma coisa','Preencha data, o quê, categoria, valor e quem.','Ok',fecharConf);return;}
   const b=$('bSalvar');b.disabled=true;b.textContent='Salvando…';
