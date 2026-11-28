@@ -238,7 +238,7 @@ const COR_CAT={'Restaurantes / Delivery':'#2FC7AE','Despesas Fixas':'#111C18','M
 /* categorias novas recebem estas cores, na ordem em que foram criadas */
 const COR_EXTRA=['#E0857F','#A8C8C4','#8FA39A','#2C6068'];
 const COR_SOBRA='#C9CDBE';
-const COR_PES=['#E0218A','#C6F135']; /* Alynne rosa Barbie, Paulo limão */
+const COR_PES=['#E0218A','#0F4A52']; /* Alynne rosa Barbie, Paulo petróleo */
 const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const MESES_LONGO=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
@@ -432,10 +432,13 @@ function renderGC(){
 /* ---------- formulário ---------- */
 function montaQuem(sel){
   quemSel=sel;
-  $('fQuem').innerHTML=CFG.pessoas.map((p,i)=>`<button type="button" class="${p===sel?'on':''}" onclick="montaQuem(CFG.pessoas[${i}])">${esc(p)}</button>`).join('');
+  $('fQuem').innerHTML=CFG.pessoas.map((p,i)=>`<button type="button" class="${p===sel?'on':''}" style="${p===sel?corSel(COR_PES[i]||'#C6F135'):''}" onclick="montaQuem(CFG.pessoas[${i}])">${esc(p)}</button>`).join('');
 }
 let tipoSel='despesa';
-function montaTipo(t){tipoSel=t;$('lQuem').textContent=t==='entrada'?'Quem recebeu':'Quem pagou';$('fTipo').innerHTML=[['despesa','Despesa'],['entrada','Entrada']].map(([k,n])=>`<button type="button" class="${k===t?'on':''}" onclick="montaTipo('${k}')">${n}</button>`).join('');}
+function montaTipo(t){tipoSel=t;$('lQuem').textContent=t==='entrada'?'Quem recebeu':'Quem pagou';$('fTipo').innerHTML=[['despesa','Despesa','#D12E3E'],['entrada','Entrada','#C6F135']].map(([k,n,c])=>`<button type="button" class="${k===t?'on':''}" style="${k===t?corSel(c):''}" onclick="montaTipo('${k}')">${n}</button>`).join('');}
+/* seleção colorida: texto claro em fundo escuro, tinta em fundo claro */
+function corSel(c){const h=c.replace('#',''),r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+  const claro=(0.299*r+0.587*g+0.114*b)>160;return `background:${c};border-color:${claro?'#111C18':c};color:${claro?'#111C18':'#fff'}`;}
 function abrir(id){
   const g=id?G.find(x=>x.id===id):null;
   const extras=[...new Set(G.map(x=>x.categoria))].filter(c=>!CFG.categorias.includes(c)).sort((a,b)=>a.localeCompare(b,'pt-BR'));
