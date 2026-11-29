@@ -34,7 +34,7 @@
   .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
   /* topo */
-  header{background:var(--tinta);color:var(--off);padding:calc(20px + env(safe-area-inset-top)) 20px 0;position:sticky;top:0;z-index:5}
+  header{background:var(--tinta);color:var(--off);padding:calc(44px + env(safe-area-inset-top)) 20px 0;position:sticky;top:0;z-index:5}
   .wrap{max-width:720px;margin:0 auto}
   .marca{font:400 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--esc-t2)}
   .app{font:900 26px/1 var(--disp);letter-spacing:-.035em;margin:4px 0 16px}
@@ -181,7 +181,7 @@
   .ativar{margin-top:12px;font-size:13px;color:var(--t2);text-align:center}
   .ativar button{background:none;border:0;color:var(--petroleo);text-decoration:underline;font-size:13px;padding:6px}
   /* iOS 26: faixa fixa, cheia e opaca no topo faz o iPhone pintar a barra do relógio em vez de desfocar */
-  #faixaTopo{position:fixed;top:0;left:0;right:0;height:12px;background:var(--tinta);z-index:50;pointer-events:none}
+  #faixaTopo{position:fixed;top:0;left:0;right:0;height:calc(12px + env(safe-area-inset-top));background:var(--tinta);z-index:50;pointer-events:none}
   #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--tinta);color:var(--esc-t2);font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;z-index:20}
 </style>
 </head>
@@ -337,7 +337,7 @@ const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 /* endereço da planilha (link /exec da implantação) */
 const API='https://script.google.com/macros/s/AKfycbwUe3ZyAWFAwern2HcnHjOD5t9JsgepF7hLNQkwQNaSw_pqjcIxgW6DWi6X6jnIO_R3Og/exec';
 const PESSOAS=['Alynne','Paulo'];
-const VERSAO_APP='28/11 · 22h20';
+const VERSAO_APP='28/11 · 22h30';
 /* OneSignal: cole aqui o App ID */
 const ONESIGNAL_APP_ID='0fb74917-8bfa-4519-b51c-b1d3ac9dd742';
 let modulo='inicio', COMPRAS=[], mostrarOk=false, riscadosSessao=new Set();
