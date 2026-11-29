@@ -159,10 +159,11 @@
   #mCompras h1.app{margin-bottom:0}
   .marcaApp{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
   .marcaApp svg{width:52px;height:52px;flex:none}
-  .blocos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-  .bloco{background:var(--sup);border:1px solid var(--borda);min-height:150px;padding:20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:border-color var(--t)}
+  .blocos{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+  .bloco{background:var(--sup);border:1px solid var(--borda);min-height:96px;padding:18px 20px;text-align:left;display:flex;flex-direction:row;align-items:center;gap:18px;width:100%;transition:border-color var(--t)}
+  .bloco>div:last-child{flex:1;min-width:0}
   .bloco:active{border-color:var(--tinta)}
-  .bloco .emo{font-size:40px;line-height:1}
+  .bloco .emo{font-size:40px;line-height:1;flex:none}
   .bloco b{font:900 24px/1 var(--disp);letter-spacing:-.03em}
   .bloco span{font-size:13px;color:var(--t2);margin-top:4px;display:block}
   /* compras */
@@ -337,7 +338,7 @@ const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 /* endereço da planilha (link /exec da implantação) */
 const API='https://script.google.com/macros/s/AKfycbwUe3ZyAWFAwern2HcnHjOD5t9JsgepF7hLNQkwQNaSw_pqjcIxgW6DWi6X6jnIO_R3Og/exec';
 const PESSOAS=['Alynne','Paulo'];
-const VERSAO_APP='2026.18';
+const VERSAO_APP='2026.19';
 /* OneSignal: cole aqui o App ID */
 const ONESIGNAL_APP_ID='0fb74917-8bfa-4519-b51c-b1d3ac9dd742';
 let modulo='inicio', COMPRAS=[], mostrarOk=false, riscadosSessao=new Set();
