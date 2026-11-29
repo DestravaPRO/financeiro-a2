@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#111C18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Apê 82">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -34,7 +34,7 @@
   .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
   /* topo */
-  header{background:var(--tinta);color:var(--off);padding:calc(28px + env(safe-area-inset-top)) 20px 0;position:sticky;top:0;z-index:5}
+  header{background:var(--tinta);color:var(--off);padding:calc(20px + env(safe-area-inset-top)) 20px 0;position:sticky;top:0;z-index:5}
   .wrap{max-width:720px;margin:0 auto}
   .marca{font:400 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--esc-t2)}
   .app{font:900 26px/1 var(--disp);letter-spacing:-.035em;margin:4px 0 16px}
@@ -334,7 +334,7 @@ const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 /* endereço da planilha (link /exec da implantação) */
 const API='https://script.google.com/macros/s/AKfycbwUe3ZyAWFAwern2HcnHjOD5t9JsgepF7hLNQkwQNaSw_pqjcIxgW6DWi6X6jnIO_R3Og/exec';
 const PESSOAS=['Alynne','Paulo'];
-const VERSAO_APP='28/11 · 22h05';
+const VERSAO_APP='28/11 · 22h10';
 /* OneSignal: cole aqui o App ID */
 const ONESIGNAL_APP_ID='0fb74917-8bfa-4519-b51c-b1d3ac9dd742';
 let modulo='inicio', COMPRAS=[], mostrarOk=false, riscadosSessao=new Set();
