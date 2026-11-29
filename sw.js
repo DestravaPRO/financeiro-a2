@@ -1,5 +1,5 @@
 /* Guarda o app no celular para abrir rápido. Os dados vêm sempre da planilha. */
-const VERSAO = 'gastos-v2';
+const VERSAO = 'ape82-v3';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icone-180.png', './icone-192.png', './icone-512.png'];
 
 self.addEventListener('install', e => {
@@ -10,7 +10,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.hostname.endsWith('google.com') || url.hostname.endsWith('googleusercontent.com')) return;
+  if (e.request.method !== 'GET' || url.hostname.endsWith('google.com') || url.hostname.endsWith('googleusercontent.com') || url.hostname.endsWith('onesignal.com') || url.pathname.indexOf('/push/onesignal/') > -1) return;
   const daCasa = url.origin === location.origin;
   // app: rede primeiro (pega atualizações), cache se estiver sem internet
   // fontes e gráficos: cache primeiro

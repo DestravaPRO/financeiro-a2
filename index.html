@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gastos Compartilhados</title>
+<title>Apê 82</title>
 <meta name="theme-color" content="#111C18">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Gastos Compartilhados">
+<meta name="apple-mobile-web-app-title" content="Apê 82">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="icon" type="image/png" href="icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   :root{
@@ -150,6 +151,34 @@
   #setup .seg button.on{background:var(--limao);color:var(--tinta);border-color:var(--limao);font-weight:700}
   #setup .btn{width:100%;margin-top:24px;background:var(--limao);color:var(--tinta);border-color:var(--limao)}
   #setup .msg{margin-top:12px;font-size:14px;color:#E0857F;min-height:20px}
+  .voltar{background:none;border:0;color:var(--esc-t2);font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 0 2px;display:inline-flex;gap:6px;align-items:center}
+  .voltar:active{color:var(--limao)}
+  /* início */
+  #mInicio header,#mCompras header{padding-bottom:20px}
+  #mCompras h1.app{margin-bottom:0}
+  .marcaApp{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+  .marcaApp svg{width:52px;height:52px;flex:none}
+  .blocos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .bloco{background:var(--sup);border:1px solid var(--borda);min-height:150px;padding:20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:border-color var(--t)}
+  .bloco:active{border-color:var(--tinta)}
+  .bloco .emo{font-size:40px;line-height:1}
+  .bloco b{font:900 24px/1 var(--disp);letter-spacing:-.03em}
+  .bloco span{font-size:13px;color:var(--t2);margin-top:4px;display:block}
+  /* compras */
+  .novo{display:flex;gap:8px}
+  .novo input{flex:1}
+  .novo button{min-width:56px}
+  .itens{margin-top:8px}
+  .it{display:flex;align-items:flex-start;gap:14px;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--div);background:none;text-align:left}
+  .it .cx{width:26px;height:26px;flex:none;border:2px solid var(--tinta);display:flex;align-items:center;justify-content:center;margin-top:-1px}
+  .it.ok .cx{background:var(--limao)}
+  .it.ok .cx::after{content:'';width:10px;height:6px;border-left:3px solid var(--tinta);border-bottom:3px solid var(--tinta);transform:rotate(-45deg) translate(1px,-1px)}
+  .it .tx{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px}
+  .it.ok .tx{text-decoration:line-through;color:var(--t3)}
+  .link{background:none;border:0;color:var(--petroleo);text-decoration:underline;font-size:14px;padding:14px 0 4px}
+  .notif{width:100%;margin-top:16px}
+  .ativar{margin-top:12px;font-size:13px;color:var(--t2);text-align:center}
+  .ativar button{background:none;border:0;color:var(--petroleo);text-decoration:underline;font-size:13px;padding:6px}
   #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--tinta);color:var(--esc-t2);font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;z-index:20}
 </style>
 </head>
@@ -159,7 +188,7 @@
 <div id="setup">
   <div class="box">
     <div class="marca">Entrar</div>
-    <h1>Gastos Compartilhados</h1>
+    <h1>Apê 82</h1>
     <div class="campo"><label>Quem é você?</label><div class="seg" id="sQuem"></div></div>
     <div class="campo"><label for="sSenha">Senha</label><input id="sSenha" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')entrar()"></div>
     <button class="btn" id="sOk" onclick="entrar()">Entrar</button>
@@ -167,9 +196,44 @@
   </div>
 </div>
 
+<div id="mInicio" class="modulo">
 <header>
   <div class="wrap">
-    <div class="topo"><div class="marca">Alynne + Paulo</div><div class="sync" id="sync"></div></div>
+    <div class="topo"><div class="marca">Alynne + Paulo</div><div class="sync"></div></div>
+    <div class="marcaApp"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect x="292" y="140" width="440" height="760" fill="#C6F135"/><rect x="342" y="190" width="340" height="710" fill="#111C18"/><text x="512" y="440" text-anchor="middle" font-family="Archivo,Arial" font-weight="900" font-size="230" fill="#C6F135" letter-spacing="-8">82</text><rect x="600" y="560" width="56" height="20" fill="#C6F135"/><circle cx="600" cy="570" r="26" fill="#C6F135"/><rect x="220" y="900" width="584" height="36" fill="#C6F135"/></svg><h1 class="app" style="margin:0">Apê 82</h1></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="blocos">
+    <button class="bloco" onclick="ir('compras')"><div class="emo">🛒</div><div><b>Compras</b><span id="resCompras"></span></div></button>
+    <button class="bloco" onclick="ir('despesas')"><div class="emo">💸</div><div><b>Despesas</b><span id="resDespesas"></span></div></button>
+  </div>
+  <div class="rodape" id="rodapeIni"></div>
+</main>
+</div>
+
+<div id="mCompras" class="modulo" style="display:none">
+<header>
+  <div class="wrap">
+    <div class="topo"><button class="voltar" onclick="ir('inicio')">‹ Início</button><div class="sync"></div></div>
+    <h1 class="app">🛒 Compras</h1>
+  </div>
+</header>
+<main class="wrap">
+  <section class="card">
+    <div class="novo"><input id="cNovo" type="text" placeholder="Adicionar item" enterkeyhint="enter" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();addItem();}" onpaste="colarItens(event)"><button class="btn btn-pri" onclick="addItem()" aria-label="Adicionar">+</button></div>
+    <div class="itens" id="cLista"></div>
+    <button class="link" id="cMostrar" onclick="mostrarOk=!mostrarOk;renderCompras()"></button>
+  </section>
+  <button class="btn btn-pri notif" id="bNotif" onclick="notificar()">notificar 💗</button>
+  <div class="ativar" id="boxAtivar"></div>
+</main>
+</div>
+
+<div id="mDespesas" class="modulo" style="display:none">
+<header>
+  <div class="wrap">
+    <div class="topo"><button class="voltar" onclick="ir('inicio')">‹ Início</button><div class="sync" id="sync"></div></div>
     <h1 class="app">Gastos Compartilhados</h1>
     <div class="mes">
       <button onclick="mudaMes(-1)" aria-label="Mês anterior">‹</button>
@@ -202,6 +266,7 @@
 </main>
 
 <button class="fab" onclick="abrir()" aria-label="Novo lançamento">+</button>
+</div>
 
 <!-- formulário -->
 <div class="modal" id="modal" onclick="if(event.target===this)fechar()">
@@ -268,14 +333,91 @@ const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 /* endereço da planilha (link /exec da implantação) */
 const API='https://script.google.com/macros/s/AKfycbwUe3ZyAWFAwern2HcnHjOD5t9JsgepF7hLNQkwQNaSw_pqjcIxgW6DWi6X6jnIO_R3Og/exec';
 const PESSOAS=['Alynne','Paulo'];
-const VERSAO_APP='28/11 · 20h45';
+const VERSAO_APP='28/11 · 22h';
+/* OneSignal: cole aqui o App ID */
+const ONESIGNAL_APP_ID='0fb74917-8bfa-4519-b51c-b1d3ac9dd742';
+let modulo='inicio', COMPRAS=[], mostrarOk=false, riscadosSessao=new Set();
+
+/* ---------- navegação ---------- */
+function ir(m){modulo=m;
+  ['inicio','compras','despesas'].forEach(x=>$('m'+x[0].toUpperCase()+x.slice(1)).style.display=x===m?'':'none');
+  history.replaceState(null,'',m==='inicio'?location.pathname:'#'+m);window.scrollTo(0,0);
+  if(m==='despesas') render(); if(m==='compras'){renderCompras();renderAtivar();}
+}
+function renderInicio(){
+  const pend=COMPRAS.filter(c=>!c.feito).length;
+  $('resCompras').textContent=pend?`${pend} ${pend>1?'itens':'item'} na lista`:'Lista vazia';
+  const k=chave(new Date()),ms=G.filter(g=>g.data.slice(0,7)===k);
+  $('resDespesas').textContent=ms.length?`${brl(Math.abs(soma(ms)))} em ${MESES_LONGO[new Date().getMonth()].toLowerCase()}`:'Nada lançado no mês';
+}
+function renderAcertoSo(){}
+
+/* ---------- compras ---------- */
+function renderCompras(){
+  const ord=[...COMPRAS].sort((a,b)=>(a.feito-b.feito)||String(b.criado).localeCompare(String(a.criado)));
+  const vis=ord.filter(c=>!c.feito||mostrarOk||riscadosSessao.has(c.id));
+  const nOk=COMPRAS.filter(c=>c.feito).length;
+  $('cLista').innerHTML=vis.length?vis.map(c=>`<button class="it${c.feito?' ok':''}" onclick="alternar('${c.id}')"><span class="cx"></span><span class="tx">${esc(c.item)}</span></button>`).join(''):'<div class="vazio">Nada na lista. Digite um item e aperte Enter.</div>';
+  $('cMostrar').style.display=nOk?'':'none';
+  $('cMostrar').textContent=mostrarOk?'ocultar concluídos':`mostrar concluídos (${nOk})`;
+  $('bNotif').disabled=!riscadosSessao.size;
+  renderInicio();
+}
+function addItem(){
+  const el=$('cNovo'),t=el.value.trim();if(!t)return;el.value='';
+  addItens([t]);el.focus();
+}
+function colarItens(e){
+  const txt=(e.clipboardData||window.clipboardData).getData('text');
+  if(txt&&/\n/.test(txt)){e.preventDefault();addItens(txt.split(/\r?\n/).map(x=>x.trim()).filter(Boolean));}
+}
+function addItens(lista){
+  const agora=new Date().toISOString();
+  lista.forEach((t,i)=>COMPRAS.push({id:'tmp'+Date.now()+i,item:t,feito:false,criado:agora}));
+  renderCompras();enviar({acao:'compraAdd',itens:lista});
+}
+function alternar(id){
+  const c=COMPRAS.find(x=>x.id===id);if(!c||String(id).startsWith('tmp'))return;
+  c.feito=!c.feito;
+  if(c.feito) riscadosSessao.add(id); else riscadosSessao.delete(id);
+  renderCompras();enviar({acao:'compraMarcar',id,feito:c.feito});
+}
+function notificar(){
+  const n=riscadosSessao.size;if(!n)return;
+  const b=$('bNotif');b.disabled=true;b.textContent='Enviando…';
+  enviar({acao:'notificar',qtd:n}).then(ok=>{b.textContent=ok?'Enviado 💗':'notificar 💗';setTimeout(()=>{b.textContent='notificar 💗';b.disabled=!riscadosSessao.size;},2500);});
+}
+
+/* ---------- notificações (OneSignal) ---------- */
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+const BASE=location.pathname.replace(/[^/]*$/,'');
+if(ONESIGNAL_APP_ID.indexOf('COLE_')!==0){
+  OneSignalDeferred.push(async function(OS){
+    try{
+      await OS.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:BASE.slice(1)+'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:BASE+'push/onesignal/'}});
+      if(EU) await OS.login(EU);
+      OS.Notifications.addEventListener('permissionChange',renderAtivar);
+    }catch(e){}
+    renderAtivar();
+  });
+}
+function renderAtivar(){
+  const el=$('boxAtivar');
+  if(!window.OneSignal||!OneSignal.Notifications){el.innerHTML='';return;}
+  el.innerHTML=OneSignal.Notifications.permission?'':`Para receber os avisos neste celular: <button onclick="ativarNotif()">ativar notificações</button>`;
+}
+async function ativarNotif(){try{await OneSignal.Notifications.requestPermission();if(EU)await OneSignal.login(EU);}catch(e){}renderAtivar();}
+
 let USU=LS.get('usuario'), SENHA=LS.get('senha'), EU=USU, ocupado=false, usuSel=USU||'';
 
 function erro(e){$('load').style.display='none';$('bSalvar').disabled=false;$('bSalvar').textContent='Salvar';
   confirmar('Algo deu errado',String(e&&e.message||e),'Ok',fecharConf);}
-function aplicar(r){CFG=r;G=r.gastos;mapearExtras();$('load').style.display='none';render();
-  $('rodape').innerHTML=EU?`Conectado como ${esc(EU)} · versão ${VERSAO_APP} · <button onclick="sair()">sair</button>`:'';}
-function sync(txt,ruim){$('sync').textContent=txt;$('sync').classList.toggle('erro',!!ruim);}
+function aplicar(r){CFG=r;G=r.gastos;COMPRAS=r.compras||[];mapearExtras();$('load').style.display='none';
+  if(modulo==='despesas') render(); else renderAcertoSo();
+  renderCompras();renderInicio();
+  const rod=EU?`Conectado como ${esc(EU)} · versão ${VERSAO_APP} · <button onclick="sair()">sair</button>`:'';
+  $('rodape').innerHTML=rod;$('rodapeIni').innerHTML=rod;}
+function sync(txt,ruim){document.querySelectorAll('.sync').forEach(e=>{e.textContent=txt;e.classList.toggle('erro',!!ruim);});}
 const hora=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 
 async function chamar(corpo){
@@ -308,7 +450,8 @@ async function entrar(){
     const r=await fetch(API+'?usuario='+encodeURIComponent(usuSel)+'&senha='+encodeURIComponent(s),{cache:'no-store'});const j=await r.json();
     if(!j.ok) throw new Error(j.erro==='chave'?'Senha incorreta.':j.erro);
     USU=usuSel;SENHA=s;EU=j.eu;LS.set('usuario',USU);LS.set('senha',SENHA);LS.set('cache',JSON.stringify(j.dados));
-    $('setup').classList.remove('on');aplicar(j.dados);sync('Atualizado '+hora());
+    $('setup').classList.remove('on');aplicar(j.dados);sync('Atualizado '+hora());ir('inicio');
+    OneSignalDeferred.push(async OS=>{try{await OS.login(EU);}catch(e){}});
   }catch(e){$('sMsg').textContent=e.message==='Failed to fetch'?'Sem conexão com a planilha. Tente de novo.':e.message;}
   $('sOk').disabled=false;$('sOk').textContent='Entrar';
 }
@@ -482,6 +625,7 @@ function excluir(){
 /* início: mostra na hora o que está guardado no celular e atualiza por trás */
 (function(){
   const c=LS.get('cache');
+  const h=location.hash.replace('#','');if(['compras','despesas'].includes(h)) ir(h);
   if(USU&&SENHA){ if(c){try{aplicar(JSON.parse(c));sync('Atualizando…');}catch(e){}} carregar(); }
   else sair();
 })();
